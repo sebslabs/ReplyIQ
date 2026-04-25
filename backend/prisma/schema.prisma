@@ -1,0 +1,99 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id          String     @id @default(uuid())
+  supabaseId  String     @unique
+  email       String     @unique
+  name        String?
+  plan        Plan       @default(STARTER)
+  createdAt   DateTime   @default(now())
+  locations   Location[]
+  settings    Settings?
+}
+
+model Location {
+  id              String    @id @default(uuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id])
+  name            String
+  address         String?
+  googlePlaceId   String?
+  googleToken     String?
+  yelpBusinessId  String?
+  tripadvisorId   String?
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  reviews         Review[]
+}
+
+model Review {
+  id           String        @id @default(uuid())
+  locationId   String
+  location     Location      @relation(fields: [locationId], references: [id])
+  platform     Platform
+  externalId   String        @unique
+  reviewerName String?
+  rating       Int
+  body         String
+  reviewedAt   DateTime
+  sentiment    Sentiment?
+  status       ReviewStatus  @default(PENDING)
+  aiDraft      String?
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+}
+
+model Settings {
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  user                 User      @relation(fields: [userId], references: [id])
+  tone                 Tone     @default(PROFESSIONAL)
+  customInstructions   String?
+  language             String   @default("en")
+  autoPublish          Boolean  @default(false)
+  autoPublishMinRating Int      @default(5)
+  emailAlerts          Boolean  @default(true)
+  slackWebhook         String?
+  slackAlerts          Boolean  @default(false)
+  dailyDigest          Boolean  @default(true)
+  weeklyDigest         Boolean  @default(false)
+}
+
+enum Plan {
+  STARTER
+  GROWTH
+  AGENCY
+}
+
+enum Platform {
+  GOOGLE
+  YELP
+  TRIPADVISOR
+}
+
+enum ReviewStatus {
+  PENDING
+  DRAFT_READY
+  APPROVED
+  PUBLISHED
+  IGNORED
+}
+
+enum Sentiment {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+enum Tone {
+  PROFESSIONAL
+  FRIENDLY
+  FORMAL
+}

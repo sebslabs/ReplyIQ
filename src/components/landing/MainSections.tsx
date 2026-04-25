@@ -25,7 +25,29 @@ import {
   ShoppingBag
 } from "lucide-react"
 
-// --- LOGO MARQUEE REMOVED ---
+export function LogoMarquee() {
+  const logos = ["Google", "Yelp", "Tripadvisor", "Facebook", "Trustpilot"]
+
+  return (
+    <section className="border-y border-white/10 bg-[#080810] py-6">
+      <div className="mx-auto max-w-7xl px-6">
+        <p className="mb-4 text-center text-sm text-slate-400">
+          Connect reviews from the platforms your customers already use
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          {logos.map((logo) => (
+            <div
+              key={logo}
+              className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-sm font-semibold text-slate-300"
+            >
+              {logo}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export function IndustrySolutions() {
   const industries = [

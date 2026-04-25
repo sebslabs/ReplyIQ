@@ -12,6 +12,18 @@ import { createClient } from "@/lib/auth"
 import { toast } from "sonner"
 
 export default function LoginPage() {
+  return (
+    <React.Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#080810]">
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-primary" />
+      </div>
+    }>
+      <LoginContent />
+    </React.Suspense>
+  )
+}
+
+function LoginContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const isSignup = searchParams.get("signup") === "true"
@@ -90,7 +102,7 @@ export default function LoginPage() {
               SK
             </div>
             <div>
-              <div className="font-bold text-white">Sarah K.</div>
+              <div className="font-bold text-white">Sarah K..</div>
               <div className="text-sm text-[#475569]">Practice Manager · Smile Dental Clinic</div>
               <div className="flex gap-0.5 mt-1">
                 {[1, 2, 3, 4, 5].map((star) => (
